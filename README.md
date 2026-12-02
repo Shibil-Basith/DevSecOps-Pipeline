@@ -180,7 +180,7 @@ SonarQube uses Elasticsearch internally. Configure the required Linux kernel set
 sudo tee /etc/sysctl.d/99-sonarqube.conf > /dev/null <<'EOF'
 vm.max_map_count=524288
 fs.file-max=131072
-
+```
 Make the kernel settings permanent:
 
 ```bash
