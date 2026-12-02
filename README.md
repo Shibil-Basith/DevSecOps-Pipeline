@@ -129,6 +129,7 @@ Allow Jenkins to access Docker:
 ```bash
 sudo usermod -aG docker jenkins
 sudo systemctl restart jenkins
+sudo reboot
 ```
 
 Verify access as the Jenkins user:
