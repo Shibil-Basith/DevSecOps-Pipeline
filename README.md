@@ -167,7 +167,7 @@ trivy --version
 Download the vulnerability database as the Jenkins user:
 
 ```bash
-sudo -u jenkins trivy image --download-db-only
+cd /tmp && sudo -u jenkins trivy image --download-db-only
 ```
 
 Trivy can also update its database automatically during a scan. The Jenkins user must be able to write to Trivy's cache directory.
