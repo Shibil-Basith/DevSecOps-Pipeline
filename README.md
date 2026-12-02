@@ -172,31 +172,7 @@ cd /tmp && sudo -u jenkins trivy image --download-db-only
 
 Trivy can also update its database automatically during a scan. The Jenkins user must be able to write to Trivy's cache directory.
 
-## 9. Configure SonarQube Kernel Requirements
 
-SonarQube uses Elasticsearch internally. Configure the required Linux kernel settings:
-
-```bash
-sudo tee /etc/sysctl.d/99-sonarqube.conf > /dev/null <<'EOF'
-vm.max_map_count=524288
-fs.file-max=131072
-```
-Make the kernel settings permanent:
-
-```bash
-sudo tee /etc/sysctl.d/99-sonarqube.conf > /dev/null <<'SYSCTL_EOF'
-vm.max_map_count=524288
-fs.file-max=131072
-SYSCTL_EOF
-sudo sysctl --system
-```
-
-Verify:
-
-```bash
-sysctl vm.max_map_count
-sysctl fs.file-max
-```
 
 ## 10. Run SonarQube Using Docker
 
@@ -272,9 +248,9 @@ Do not put this token in the Git repository or Jenkinsfile.
 
 A Quality Gate is a set of conditions SonarQube evaluates after analysis. The pipeline stops if the Quality Gate fails.
 
-1. Open **Quality Gates** in SonarQube.
+1. Open **Quality Gates** in SonarQube by accessing **http://YOUR_PUBLIC_IP:9000/quality_gates**.
 2. Create a gate named `DevSecOps Quality Gate`.
-3. Add a condition for **New Vulnerabilities**: fail when the value is greater than `0`.
+3. Add a condition for **Security Issues**: fail when the value is greater than `0`.
 4. Optionally add conditions for new bugs and security hotspot review, according to your exercise requirements.
 5. Open the Quality Gate's project assignment section and assign it to `Python DevSecOps Demo`.
 
@@ -282,7 +258,7 @@ Example condition:
 
 | Metric | Operator | Threshold |
 |---|---|---:|
-| New Vulnerabilities | is greater than | 0 |
+| Security Issues | is greater than | 0 |
 
 Available metrics depend on the SonarQube edition and version. Conditions on **New Code** are evaluated against the project's configured New Code definition. Check the project overview after the first analysis.
 
